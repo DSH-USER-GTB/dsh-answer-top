@@ -6,6 +6,10 @@ All notable changes to `dsh-answer-top`.
 
 ### Fixed
 
+- **「回答结束」信号修正（根本修复）**：`data-actions-reveal` 的值是 `"hover"`（思考/流式中）
+  → `"always"`（回答结束），并非「属性存在」即结束。旧判断 `hasAttribute` 会在思考/流式期间
+  就误判「结束」，导致「流式/思考期间突然滚到上一条」这一整类 bug。现在改为
+  `getAttribute("data-actions-reveal") === "always"` 才算真正结束。
 - 平台改版降级后不再永久停摆：降级时保留 5s 慢速保活，契约恢复后自动重装
   observer/interval（记 `redetect` 事件），避免 DSH 改版恢复或临时空 DOM 后插件永久失效。
 - 重装观察者（平台改版恢复 / 会话切换）时，去重基线只取「最后一个已结束的 tail」：

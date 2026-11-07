@@ -106,7 +106,7 @@ function fakeCtx() {
 
 function tail(turn, revealed) {
   return {
-    getAttribute: (a) => (a === "data-turn-tail" ? turn : null),
+    getAttribute: (a) => (a === "data-turn-tail" ? turn : a === "data-actions-reveal" ? (revealed ? "always" : "hover") : null),
     hasAttribute: (a) => (a === "data-actions-reveal" ? !!revealed : false),
   };
 }

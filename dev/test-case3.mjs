@@ -35,7 +35,7 @@ function makeHarness(opts = {}) {
   /* 假 tail：turn 可配置，用来验证「识别失败不 fallback:all」 */
   function makeTail(turn, revealed) {
     return {
-      getAttribute: (k) => (k === "data-turn-tail" ? turn : null),
+      getAttribute: (k) => (k === "data-turn-tail" ? turn : k === "data-actions-reveal" ? (revealed ? "always" : "hover") : null),
       hasAttribute: (k) => (k === "data-actions-reveal" ? !!revealed : false),
     };
   }

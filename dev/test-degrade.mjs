@@ -154,7 +154,7 @@ console.log("=== 2. 容器晚到仍能恢复 ===");
 /* ── 测试 3：平台改版判定 ── */
 console.log("=== 3. 平台改版（连续 10 次契约缺失）===");
 {
-  const fakeTail = { hasAttribute: () => false };
+  const fakeTail = { hasAttribute: () => false, getAttribute: () => null };
   const fakeTurn = {};
   const env = buildEnv({
     scroller: { addEventListener: () => {} },
@@ -182,7 +182,7 @@ console.log("=== 4. 契约恢复 → 自动重装 ===");
 {
   const env = buildEnv({
     scroller: { addEventListener: () => {} },
-    tails: [{ hasAttribute: () => false }],
+    tails: [{ hasAttribute: () => false, getAttribute: () => null }],
     turns: [{}],
   });
   env.getExports().apply(fakeCtx());
@@ -196,7 +196,7 @@ console.log("=== 4. 契约恢复 → 自动重装 ===");
   ok(typeof s().retryTimersByKind.contract === "number", "5s 保活 timer 已登记在 contract");
 
   // 契约恢复（tail/turn 重新出现）
-  env.setNodes([{ hasAttribute: () => false }], [{}]);
+  env.setNodes([{ hasAttribute: () => false, getAttribute: () => null }], [{}]);
   let recovered = false;
   for (let i = 0; i < 20 && !recovered; i++) {
     if (!env.fireNextTimer()) break;

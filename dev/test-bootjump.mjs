@@ -99,7 +99,7 @@ function makeHarness(opts = {}) {
   const tails = [];
   function makeTail(n, revealed = true) {
     return {
-      getAttribute: (k) => (k === "data-turn-tail" ? String(n) : null),
+      getAttribute: (k) => (k === "data-turn-tail" ? String(n) : k === "data-actions-reveal" ? (revealed ? "always" : "hover") : null),
       hasAttribute: (k) => k === "data-actions-reveal" && revealed,
     };
   }

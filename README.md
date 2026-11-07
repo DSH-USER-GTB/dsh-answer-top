@@ -186,13 +186,13 @@ location.reload()
 ```
 1. MutationObserver 监听 document.body（data-actions-reveal 属性变化）
    + 800ms interval 兜底（漏事件 / 会话切换时补检）
-2. [data-turn-tail] 出现 data-actions-reveal
-   → 说明这一轮回答结束了
+2. [data-turn-tail] 的 data-actions-reveal 变成 "always"
+   → 说明这一轮回答结束了（"hover" 表示思考/流式中）
 3. 找出本轮第一个 [data-chat-flow-kind="assistant-step"] 的节点
 4. 把 [data-conversation-scroll] 滚到它的顶部
 ```
 
-> 重装观察者时的去重基线只取「最后一个已结束（`data-actions-reveal`）的 tail」：
+> 重装观察者时的去重基线只取「最后一个已结束（`data-actions-reveal === "always"`）的 tail」：
 > 推理中的 turn 不会被当成已处理，结束后照常回滚。
 
 用到的 DOM 契约（从 DSH 客户端里逆向出来的）：
@@ -202,7 +202,7 @@ location.reload()
 [data-chat-turn="N"]         第 N 轮的所有流节点
 [data-chat-flow-kind]        节点类型：user / assistant-step / tool-call / turn-process / turn-tail
 [data-turn-tail]             轮次末尾容器
-data-actions-reveal          该属性存在 = 本轮已结束
+data-actions-reveal          值 "always" = 本轮结束；"hover" = 思考/流式中
 ```
 
 ## 文件
@@ -247,7 +247,7 @@ document.querySelectorAll('[data-turn-tail]').length
 
 // 看最后一轮结束没
 const tails = document.querySelectorAll('[data-turn-tail]');
-tails[tails.length-1].hasAttribute('data-actions-reveal')
+tails[tails.length-1].getAttribute('data-actions-reveal') === 'always'
 ```
 
 全都有值但还是不滚 → 把控制台报错发我。
@@ -423,7 +423,7 @@ __dshAnswerTop.info().retryTimers.length       // 0
 [data-conversation-scroll]     滚动容器
 [data-chat-turn="N"]           第 N 轮的所有流节点（N 是字符串，如 "255"）
 [data-turn-tail]               轮次末尾
-data-actions-reveal            该属性出现 = 本轮结束
+data-actions-reveal            值 "always" = 本轮结束（"hover" = 思考/流式中）
 [data-chat-flow-kind]          节点类型
 ```
 

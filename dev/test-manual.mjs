@@ -39,7 +39,7 @@ function makeHarness(opts = {}) {
 
   const tails = [
     {
-      getAttribute: (k) => (k === "data-turn-tail" ? "1" : null),
+      getAttribute: (k) => (k === "data-turn-tail" ? "1" : k === "data-actions-reveal" ? "always" : null),
       hasAttribute: () => true,
     },
   ];

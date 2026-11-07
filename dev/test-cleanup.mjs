@@ -104,7 +104,7 @@ function makeHarness(opts = {}) {
   const tails = [];
   function addTurn(n) {
     tails.push({
-      getAttribute: (k) => (k === "data-turn-tail" ? String(n) : null),
+      getAttribute: (k) => (k === "data-turn-tail" ? String(n) : k === "data-actions-reveal" ? "always" : null),
       hasAttribute: (k) => k === "data-actions-reveal",
     });
   }
